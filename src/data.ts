@@ -245,9 +245,9 @@ export const MODEL_LIBRARY: ModelMeta[] = [
   { id: "low-01", name: "Low 01", tagline: "Classic low-top", available: true },
   { id: "high-02", name: "High 02", tagline: "High-top sneaker", available: true },
   { id: "runner-03", name: "Runner 03", tagline: "Athletic silhouette", available: true },
-  { id: "future-04", name: "Future 04", tagline: "Futuristic sneaker", available: false, note: "GLB asset in production" },
-  { id: "skate-05", name: "Skate 05", tagline: "Streetwear classic", available: false, note: "GLB asset in production" },
-  { id: "retro-06", name: "Retro 06", tagline: "Vintage silhouette", available: false, note: "GLB asset in production" },
+  { id: "future-04", name: "Future 04", tagline: "Futuristic sneaker", available: true },
+  { id: "skate-05", name: "Skate 05", tagline: "Streetwear classic", available: true },
+  { id: "retro-06", name: "Retro 06", tagline: "Vintage silhouette", available: true },
 ];
 
 /* ------------------------------------------------------------------ */
