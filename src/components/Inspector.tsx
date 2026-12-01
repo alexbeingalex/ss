@@ -51,7 +51,7 @@ function PanelHeader() {
 
 export function InspectorDesktop() {
   return (
-    <aside className="hidden w-[368px] shrink-0 flex-col border-l border-neutral-200 bg-white lg:flex dark:border-white/8 dark:bg-[#16161a]">
+    <aside className="hidden w-[360px] shrink-0 flex-col rounded-2xl border border-neutral-200/80 bg-white/90 m-3 shadow-lg shadow-black/5 backdrop-blur-md lg:flex dark:border-white/10 dark:bg-[#18181c]/90">
       <PanelHeader />
       <div className="scroll-slim flex-1 overflow-y-auto px-4">
         <InspectorContent />

@@ -49,7 +49,7 @@ export function ToolButton({ tool, compact }: { tool: ToolId; compact?: boolean 
 export function Toolbar() {
   const setModal = useStore((s) => s.setModal);
   return (
-    <nav className="hidden w-[76px] shrink-0 flex-col items-center gap-1 border-r border-neutral-200 bg-white py-3 lg:flex dark:border-white/8 dark:bg-[#16161a]">
+    <nav className="hidden w-[72px] shrink-0 flex-col items-center gap-1 rounded-2xl border border-neutral-200/80 bg-white/90 py-3 m-3 shadow-lg shadow-black/5 backdrop-blur-md lg:flex dark:border-white/10 dark:bg-[#18181c]/90">
       {TOOLS.map((t) => (
         <ToolButton key={t.id} tool={t.id} />
       ))}

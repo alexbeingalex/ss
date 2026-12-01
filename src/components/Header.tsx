@@ -19,7 +19,7 @@ export function Header() {
   const showToast = useStore((s) => s.showToast);
 
   return (
-    <header className="relative z-20 flex h-16 shrink-0 items-center gap-2 border-b border-neutral-200 bg-white px-3 sm:px-4 dark:border-white/8 dark:bg-[#16161a]">
+    <header className="relative z-20 flex h-14 shrink-0 items-center gap-2 border-b border-neutral-200/80 bg-white/85 px-3 backdrop-blur-md sm:px-4 dark:border-white/10 dark:bg-[#141417]/85">
       {/* brand */}
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-accent text-white shadow-sm shadow-accent/40">
