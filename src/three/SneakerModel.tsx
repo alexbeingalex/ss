@@ -137,20 +137,48 @@ function useSneakerMaterials(build: SneakerBuild, pairClone: THREE.Group | null)
         mat.needsUpdate = true;
       }
 
+const gradientCache = new Map<string, THREE.CanvasTexture>();
+function getGradientTexture(c1: string, c2: string): THREE.CanvasTexture {
+  const key = `${c1}|${c2}`;
+  const cached = gradientCache.get(key);
+  if (cached) return cached;
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d")!;
+  const grad = ctx.createLinearGradient(0, 0, 256, 256);
+  grad.addColorStop(0, c1);
+  grad.addColorStop(1, c2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.needsUpdate = true;
+  gradientCache.set(key, tex);
+  return tex;
+}
+
       // color (animated toward target in the frame loop)
+      const useGrad = !!(cfg.gradientEnabled && cfg.gradientColor);
+      const effectiveColor = useGrad ? "#ffffff" : cfg.color;
       let target = colorTargets.current.get(mat);
       if (!target) {
-        target = new THREE.Color(cfg.color);
+        target = new THREE.Color(effectiveColor);
         colorTargets.current.set(mat, target);
         mat.color.copy(target);
       } else {
-        target.set(cfg.color);
+        target.set(effectiveColor);
       }
       if (mat.sheen > 0) mat.sheenColor.set(cfg.color).lerp(new THREE.Color("#ffffff"), 0.55);
 
-      // map: pattern > wordmark > none
+      // map: pattern > gradient > wordmark > none
       let wantsMap = false;
-      if (cfg.pattern && cfg.pattern.id !== "none") {
+      if (useGrad && (!cfg.pattern || cfg.pattern.id === "none")) {
+        mat.map = getGradientTexture(cfg.color, cfg.gradientColor!);
+        wantsMap = true;
+      } else if (cfg.pattern && cfg.pattern.id !== "none") {
         if (cfg.pattern.id === "custom" && cfg.pattern.customSrc) {
           const img = patternImages.current.get(id);
           if (img) {
