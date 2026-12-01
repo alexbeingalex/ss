@@ -446,7 +446,7 @@ export function buildSneaker(modelId: string): SneakerBuild {
   upper.userData.regions = UPPER_REGIONS;
 
   /* ----- sole slabs ----- */
-  const slab = (y0: number, th: number, wf: number, tread = false) =>
+  const slab = (y0: number, th: number, wf: number, tread = false, xInset = 0) =>
     buildLoft({
       sSteps: 80,
       thetaSteps: 48,
@@ -465,17 +465,18 @@ export function buildSneaker(modelId: string): SneakerBuild {
           // Subtle outsole tread ribs
           yOff -= 0.008 * Math.sin(sc * Math.PI * 26);
         }
+        const x = -L / 2 + xInset + sc * (L - 2 * xInset);
         out.set(
-          -L / 2 + sc * L,
+          x,
           yc + yOff,
           zc + hw * spow(Math.cos(theta), 0.36)
         );
       },
     });
 
-  const outsole = new THREE.Mesh(slab(0, P.outsoleH, P.soleFlare, true));
+  const outsole = new THREE.Mesh(slab(0, P.outsoleH, P.soleFlare, true, -0.012));
   outsole.name = "outsole";
-  const midsole = new THREE.Mesh(slab(P.outsoleH * 0.92, P.midsoleH + 0.02, 0.99, false));
+  const midsole = new THREE.Mesh(slab(P.outsoleH * 0.92, P.midsoleH + 0.02, 1.015, false, -0.006));
   midsole.name = "midsole";
 
   /* ----- collar tube (flush padded rim around the ankle opening) ----- */
