@@ -64,6 +64,8 @@ export interface PatternConfig {
 
 export interface ComponentConfig {
   color: string;
+  gradientEnabled?: boolean;
+  gradientColor?: string;
   material: MaterialId;
   roughness: number; // 0 – 1
   metalness: number; // 0 – 1
