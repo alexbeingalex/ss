@@ -473,20 +473,20 @@ export function buildSneaker(modelId: string): SneakerBuild {
       },
     });
 
-  const outsole = new THREE.Mesh(slab(0, P.outsoleH + 0.015, P.soleFlare, true));
+  const outsole = new THREE.Mesh(slab(0, P.outsoleH, P.soleFlare, true));
   outsole.name = "outsole";
-  const midsole = new THREE.Mesh(slab(P.outsoleH * 0.65, P.midsoleH + 0.04, 1.01, false));
+  const midsole = new THREE.Mesh(slab(P.outsoleH * 0.92, P.midsoleH + 0.02, 0.99, false));
   midsole.name = "midsole";
 
-  /* ----- collar tube ----- */
+  /* ----- collar tube (flush padded rim around the ankle opening) ----- */
   const collarPts: THREE.Vector3[] = [];
-  const rimTheta = 0.68;
+  const rimTheta = 0.52;
   const rimS: [number, number][] = [
-    [P.collar[1] + 0.015, 0],
+    [P.collar[1] + 0.01, 0],
     [P.collar[1] - 0.03, -rimTheta * 0.7],
     [(P.collar[0] + P.collar[1]) / 2, -rimTheta],
     [P.collar[0] + 0.03, -rimTheta * 0.7],
-    [P.collar[0] - 0.015, 0],
+    [P.collar[0] - 0.01, 0],
     [P.collar[0] + 0.03, rimTheta * 0.7],
     [(P.collar[0] + P.collar[1]) / 2, rimTheta],
     [P.collar[1] - 0.03, rimTheta * 0.7],
@@ -495,11 +495,10 @@ export function buildSneaker(modelId: string): SneakerBuild {
   for (const [s, dTheta] of rimS) {
     const th = Math.PI / 2 + dTheta;
     surfacePoint(s, th, _a);
-    surfaceNormal(s, th, nTmp);
-    collarPts.push(_a.clone().addScaledVector(nTmp, 0.008));
+    collarPts.push(_a.clone());
   }
-  const collarCurve = new THREE.CatmullRomCurve3(collarPts, true, "catmullrom", 0.6);
-  const collar = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 72, P.collarR, 10, true));
+  const collarCurve = new THREE.CatmullRomCurve3(collarPts, true, "catmullrom", 0.5);
+  const collar = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 72, P.collarR * 0.55, 10, true));
   collar.name = "collar";
 
   /* ----- tongue ----- */
@@ -509,7 +508,7 @@ export function buildSneaker(modelId: string): SneakerBuild {
   for (let i = 0; i <= tongueSteps; i++) {
     const t = i / tongueSteps;
     const s = THREE.MathUtils.lerp(P.throat[1] + 0.02, P.collar[1] + 0.01, t);
-    const off = 0.01 + 0.095 * Math.pow(t, 1.35);
+    const off = -0.015 + 0.045 * Math.pow(t, 1.35);
     surfacePoint(s, Math.PI / 2, _a);
     surfaceNormal(s, Math.PI / 2, nTmp);
     const p = _a.clone().addScaledVector(nTmp, off);
@@ -666,20 +665,14 @@ export function buildSneaker(modelId: string): SneakerBuild {
   const stitching = new THREE.Mesh(mergeGeometries(stitchGeos, false));
   stitching.name = "stitching";
 
-  /* ----- heel tab ----- */
+  /* ----- heel tab (clean flush heel strap) ----- */
   let heelTabMesh: THREE.Mesh;
   {
-    surfacePoint(0.05, Math.PI / 2, _a);
-    const base = _a.clone();
-    const pts = [
-      base.clone().add(new THREE.Vector3(0.01, -0.015, 0)),
-      base.clone().add(new THREE.Vector3(-0.015, 0.055, 0)),
-      base.clone().add(new THREE.Vector3(-0.075, 0.065, 0)),
-      base.clone().add(new THREE.Vector3(-0.095, 0.005, 0)),
-      base.clone().add(new THREE.Vector3(-0.05, -0.025, 0)),
-    ];
-    const curve = new THREE.CatmullRomCurve3(pts, true, "catmullrom", 0.6);
-    const heelTab = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.012, 8, true));
+    surfacePoint(0.04, Math.PI / 2, _a);
+    const tabGeo = new THREE.BoxGeometry(0.03, 0.09, 0.065);
+    const heelTab = new THREE.Mesh(tabGeo);
+    heelTab.position.copy(_a).add(new THREE.Vector3(-0.015, 0.01, 0));
+    heelTab.rotation.z = 0.18;
     heelTab.name = "heel_tab";
     heelTabMesh = heelTab;
   }
