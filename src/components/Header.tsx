@@ -1,4 +1,4 @@
-import { Footprints, FolderOpen, Info, Moon, Redo2, Share2, Sun, Undo2, Download } from "lucide-react";
+import { Footprints, FolderOpen, Info, Moon, Redo2, Save, Share2, Sun, Undo2, Download } from "lucide-react";
 import { useStore } from "../store";
 import { copyShareLink } from "../utils/exporters";
 import { IconBtn } from "./ui";
@@ -15,6 +15,7 @@ export function Header() {
   const theme = useStore((s) => s.theme);
   const toggleTheme = useStore((s) => s.toggleTheme);
   const setModal = useStore((s) => s.setModal);
+  const saveProject = useStore((s) => s.saveProject);
   const showToast = useStore((s) => s.showToast);
 
   return (
@@ -70,7 +71,7 @@ export function Header() {
         <IconBtn title={theme === "light" ? "Dark mode" : "Light mode"} onClick={toggleTheme}>
           {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
         </IconBtn>
-        <IconBtn title="Saved projects" onClick={() => setModal("projects")} className="hidden sm:inline-flex">
+        <IconBtn title="Saved sneakers gallery" onClick={() => setModal("projects")} className="hidden sm:inline-flex">
           <FolderOpen size={16} />
         </IconBtn>
         <IconBtn
@@ -90,6 +91,15 @@ export function Header() {
         <IconBtn title="About Kickflip Studio" onClick={() => setModal("about")} className="hidden lg:inline-flex">
           <Info size={16} />
         </IconBtn>
+        <button
+          type="button"
+          onClick={() => void saveProject()}
+          title="Save my design (Ctrl+S)"
+          className="ml-1.5 inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-semibold text-ink shadow-xs transition-all hover:bg-neutral-50 active:scale-[0.98] dark:border-white/10 dark:bg-white/5 dark:text-neutral-100 dark:hover:bg-white/10"
+        >
+          <Save size={15} />
+          <span className="hidden sm:inline">Save Design</span>
+        </button>
         <button
           type="button"
           onClick={() => setModal("export")}
