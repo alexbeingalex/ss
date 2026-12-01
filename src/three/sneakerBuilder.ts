@@ -499,7 +499,7 @@ export function buildSneaker(modelId: string): SneakerBuild {
     collarPts.push(_a.clone());
   }
   const collarCurve = new THREE.CatmullRomCurve3(collarPts, true, "catmullrom", 0.5);
-  const collar = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 72, P.collarR * 0.55, 10, true));
+  const collar = new THREE.Mesh(new THREE.TubeGeometry(collarCurve, 72, P.collarR * 0.22, 10, true));
   collar.name = "collar";
 
   /* ----- tongue ----- */
