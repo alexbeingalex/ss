@@ -385,8 +385,10 @@ export function buildSneaker(modelId: string): SneakerBuild {
     const pinch = 1 - 0.14 * b * Math.pow(Math.max(0, se), 2);
     const z = zc + hw * cz * pinch;
 
-    // Collar opening recess
-    const yTop = th * (1 - P.collarDepth * b);
+    // Collar opening recess: keep side walls solid, only recess the very top opening
+    const isCollar = b > 0.02 && se > 0.88;
+    const recess = isCollar ? b * smoothstep(0.88, 0.98, se) : 0;
+    const yTop = th * (1 - 0.65 * recess);
     const y = sy >= 0 ? yBase(sc) + yTop * sy : yBase(sc) + 0.06 * sy;
 
     out.set(-L / 2 + sc * L, y, z);
@@ -422,7 +424,7 @@ export function buildSneaker(modelId: string): SneakerBuild {
     const se = Math.sin(thetaMid);
     const ce = Math.cos(thetaMid);
     const b = bump(sMid);
-    if (sMid > P.collar[0] + 0.015 && sMid < P.collar[1] - 0.015 && se > 0.35 && b > 0.3) return 6;
+    if (sMid > P.collar[0] + 0.015 && sMid < P.collar[1] - 0.015 && se > 0.9 && b > 0.3) return 6;
     if (sMid < 0.14) return 5;
     if (sMid > 0.85) return 1;
     if (sMid > 0.72 && se < 0.55 && se > -0.4) return 2;
