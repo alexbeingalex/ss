@@ -118,7 +118,7 @@ function useSneakerMaterials(build: SneakerBuild, pairClone: THREE.Group | null)
       clones.normal.repeat.set(ts, ts);
       clones.rough.repeat.set(ts, ts);
       mat.normalMap = clones.normal;
-      const ns = 0.08 + cfg.textureIntensity * texSet.normalStrength * 0.9;
+      const ns = 0.25 + cfg.textureIntensity * texSet.normalStrength * 1.45;
       mat.normalScale.set(ns, ns);
       mat.roughnessMap = clones.rough;
       mat.roughness = cfg.roughness;
